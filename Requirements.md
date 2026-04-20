@@ -47,7 +47,7 @@ The BloodForLife Smart Blood Donor Management System is designed to facilitate b
 - **Transfusions**: transfusion_id, patient_id, donor_id, blood_group, date, status, created_at.
 
 ## Technology Stack
-- **Backend**: C++  
+- **Backend**: Flask (Python)  
 - **Frontend**: React 
 - **Database**: SQLite  
 - **Data Structures**: Graph, Priority Queue, Hash Map  
