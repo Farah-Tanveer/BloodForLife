@@ -1,0 +1,80 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blood for Life</title>
+  <style>
+    :root { --cherry: #d2042d; --cherry-dark: #8b0a1f; --black: #0b0b0b; --card: #171717; --line: #2b2b2b; --text: #f3f3f3; --muted: #9b9b9b; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: var(--text); background: var(--black); line-height: 1.5; }
+    a { color: #ff4d6d; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 18px; }
+
+    header { background: #000; border-bottom: 2px solid var(--cherry); position: sticky; top: 0; z-index: 5; }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; flex-wrap: wrap; gap: 8px; }
+    .logo { font-weight: 800; font-size: 20px; color: white; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+    nav a { margin-left: 16px; text-decoration: none; font-weight: 600; color: #ddd; }
+    nav a:hover { color: white; }
+    nav a.cta { background: var(--cherry); color: white; padding: 8px 16px; border-radius: 20px; }
+
+    .hero { background: linear-gradient(90deg, rgba(0,0,0,.96) 0%, rgba(40,0,8,.85) 45%, rgba(210,4,45,.15) 100%), url("{% static 'images/hero.jpg' %}") 70% center/cover, #000;
+            color: white; padding: 80px 0 90px; }
+    .hero h1 { font-size: 40px; margin: 0 0 10px; }
+    .hero p { font-size: 18px; max-width: 560px; margin: 0 0 24px; color: #ddd; }
+    .btn { display: inline-block; background: var(--cherry); color: white; border: 0; padding: 11px 22px; border-radius: 24px; cursor: pointer; font-size: 15px; font-weight: 600; text-decoration: none; box-shadow: 0 4px 14px rgba(210,4,45,.35); }
+    .btn:hover { background: #e8123c; }
+    .btn.light { margin-right: 10px; }
+    .btn.ghost { background: transparent; border: 2px solid white; box-shadow: none; padding: 9px 20px; }
+    .btn.ghost:hover { background: white; color: #000; }
+
+    .stats { display: flex; gap: 14px; margin-top: -36px; flex-wrap: wrap; }
+    .stat { flex: 1; min-width: 150px; background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--cherry); border-radius: 12px; padding: 16px; text-align: center; color: var(--muted); }
+    .stat b { font-size: 30px; color: var(--cherry); display: block; }
+
+    h1, h2, h3 { color: white; }
+    h2 { margin: 38px 0 14px; }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .step { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+    .step p { color: var(--muted); margin: 0; }
+    .step svg { width: 38px; height: 38px; fill: var(--cherry); }
+    .photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .photo { border-radius: 12px; overflow: hidden; background: var(--card); border: 1px solid var(--line); }
+    .photo img { width: 100%; height: 190px; object-fit: cover; display: block; }
+    .photo.poster img { height: 340px; object-fit: contain; background: white; }
+    .photo div { padding: 14px; }
+
+    .card { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--cherry); border-radius: 12px; padding: 14px 16px; margin: 10px 0; }
+    .tag { background: var(--cherry); color: white; padding: 2px 10px; border-radius: 12px; font-weight: 700; font-size: 14px; }
+    .muted { color: var(--muted); font-size: 14px; }
+    .panel { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--cherry); border-radius: 14px; padding: 22px; margin: 28px 0; }
+    .panel label { color: #ddd; font-weight: 600; }
+    .panel input, .panel select { width: 100%; padding: 10px; background: #0f0f0f; color: white; border: 1px solid #3a3a3a; border-radius: 8px; font-size: 15px; margin-top: 4px; }
+    .panel input:focus, .panel select:focus { outline: none; border-color: var(--cherry); }
+    .panel p { margin: 12px 0; }
+    .errorlist { color: #ff6b81; list-style: none; padding: 0; margin: 4px 0; }
+    footer { text-align: center; color: #666; padding: 30px 0; font-size: 14px; border-top: 1px solid var(--line); margin-top: 40px; }
+    @media (max-width: 600px) { .hero h1 { font-size: 30px; } nav a { margin-left: 10px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="logo" href="{% url 'home' %}">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#d2042d"><path d="M12 2C12 2 5 10 5 15a7 7 0 0 0 14 0c0-5-7-13-7-13z"/></svg>
+        Blood for Life
+      </a>
+      <nav>
+        <a href="{% url 'register_donor' %}">Donate</a>
+        <a class="cta" href="{% url 'new_request' %}">I need blood</a>
+      </nav>
+    </div>
+  </header>
+  {% block hero %}{% endblock %}
+  <main class="wrap">
+    {% block content %}{% endblock %}
+  </main>
+  <footer>Blood for Life · Django project · Images used for illustration</footer>
+</body>
+</html>

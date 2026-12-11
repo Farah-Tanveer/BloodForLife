@@ -1,0 +1,22 @@
+{% extends "donors/base.html" %}
+{% block content %}
+<h1>Hello, {{ donor.name }}</h1>
+<p>Blood group <span class="tag">{{ donor.blood_group }}</span>. Bookmark this page to see requests meant for you.</p>
+<h2>Requests for you</h2>
+{% for r, already in my_requests %}
+  <div class="card">
+    <span class="tag">{{ r.blood_group }}</span> needed for {{ r.patient_name }} at <b>{{ r.hospital.name }}</b>
+    <div class="muted">Posted {{ r.created_at|timesince }} ago</div>
+    {% if already %}
+      <p>You accepted. The family will call you on {{ donor.phone }}.</p>
+    {% else %}
+      <form method="post" action="{% url 'accept_request' donor.id r.id %}">
+        {% csrf_token %}
+        <button class="btn" type="submit">I can donate</button>
+      </form>
+    {% endif %}
+  </div>
+{% empty %}
+  <p>No requests for you right now. Check again later.</p>
+{% endfor %}
+{% endblock %}

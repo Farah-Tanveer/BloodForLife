@@ -1,0 +1,35 @@
+{% extends "donors/base.html" %}
+{% block content %}
+<h1>Request for {{ r.patient_name }}</h1>
+<p><span class="tag">{{ r.blood_group }}</span> at <b>{{ r.hospital.name }}</b>
+   | Status: <b>{{ r.status }}</b></p>
+<p class="muted">Keep this page link private. It is how you manage the request.</p>
+
+{% if r.status == "open" %}
+  <div class="card">
+    Wave <b>{{ wave }}</b> is active. A new wave of donors opens every 10 minutes
+    if nobody has accepted. Refresh this page to see updates.
+  </div>
+{% endif %}
+
+<h2>Donors who accepted</h2>
+{% for resp in accepted %}
+  <div class="card">
+    <b>{{ resp.donor.name }}</b> ({{ resp.donor.blood_group }}), call: <b>{{ resp.donor.phone }}</b>
+  </div>
+{% empty %}
+  <p>Nobody has accepted yet. Their phone number appears here once they do.</p>
+{% endfor %}
+
+<h2>Donors contacted so far</h2>
+{% for donor, km in contacted %}
+  <div class="card">{{ donor.name }} ({{ donor.blood_group }}), about {{ km }} km from the hospital</div>
+{% endfor %}
+
+{% if r.status == "open" %}
+<form method="post" action="{% url 'fulfil_request' r.id r.token %}">
+  {% csrf_token %}
+  <button class="btn" type="submit">Blood received, close request</button>
+</form>
+{% endif %}
+{% endblock %}

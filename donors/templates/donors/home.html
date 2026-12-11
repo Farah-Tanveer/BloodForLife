@@ -1,0 +1,62 @@
+{% extends "donors/base.html" %}
+{% load static %}
+{% block hero %}
+<section class="hero">
+  <div class="wrap">
+    <h1>One request. The right donors. In minutes.</h1>
+    <p>Stop forwarding messages in WhatsApp groups. We find compatible, eligible donors near the hospital and contact them in waves.</p>
+    <a class="btn light" href="{% url 'new_request' %}">I need blood</a>
+    <a class="btn ghost" href="{% url 'register_donor' %}">I want to donate</a>
+  </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<div class="stats">
+  <div class="stat"><b>{{ donor_count }}</b>registered donors</div>
+  <div class="stat"><b>{{ requests|length }}</b>open requests</div>
+  <div class="stat"><b>{{ fulfilled_count }}</b>requests fulfilled</div>
+</div>
+
+<h2>How it works</h2>
+<div class="steps">
+  <div class="step">
+    <svg viewBox="0 0 24 24"><path d="M12 2C12 2 5 10 5 15a7 7 0 0 0 14 0c0-5-7-13-7-13z"/></svg>
+    <h3>1. Post a request</h3>
+    <p>Enter the blood group and hospital. It takes under a minute.</p>
+  </div>
+  <div class="step">
+    <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+    <h3>2. We match donors</h3>
+    <p>Compatible groups, rested donors only, nearest to the hospital first.</p>
+  </div>
+  <div class="step">
+    <svg viewBox="0 0 24 24"><path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6V11c0-3-2-5.5-5-6.2V4a1 1 0 0 0-2 0v.8C8 5.5 6 8 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+    <h3>3. Waves of alerts</h3>
+    <p>If nobody accepts, the next wave of donors opens every 10 minutes.</p>
+  </div>
+</div>
+
+<h2>Why it matters</h2>
+<div class="photos">
+  <div class="photo">
+    <img src="{% static 'images/donate.jpg' %}" alt="A donor giving blood" onerror="this.style.display='none'">
+    <div><b>Donors are rested and safe</b><br><span class="muted">Anyone who donated in the last 90 days is skipped automatically.</span></div>
+  </div>
+  <div class="photo poster">
+    <img src="{% static 'images/urgent.jpg' %}" alt="Hospital care" onerror="this.style.display='none'">
+    <div><b>Every minute counts</b><br><span class="muted">The nearest eligible donors are contacted first.</span></div>
+  </div>
+</div>
+
+<h2>Open requests</h2>
+{% for r in requests %}
+  <div class="card">
+    <span class="tag">{{ r.blood_group }}</span>
+    needed at <b>{{ r.hospital.name }}</b>
+    <div class="muted">Posted {{ r.created_at|timesince }} ago</div>
+  </div>
+{% empty %}
+  <p class="muted">No open requests right now.</p>
+{% endfor %}
+{% endblock %}
